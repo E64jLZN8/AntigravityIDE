@@ -1,6 +1,8 @@
-# Antigravity IDE Installer
+# Antigravity IDE Installer & Updater
 
-Automated installer script for Antigravity IDE on Linux systems.
+Automated installer and updater script for Antigravity IDE on Linux systems.
+
+Since Google does not offer a streamlined auto-update process or official package repository for Linux, updating Antigravity IDE manually can be tedious. This script simplifies both initial setup and ongoing updates: it automatically retrieves the latest release, installs or upgrades the application files in `/opt/antigravity-ide`, configures system permissions, and maintains binary symlinks and desktop launcher shortcuts.
 
 ## Prerequisites
 
@@ -9,7 +11,9 @@ Automated installer script for Antigravity IDE on Linux systems.
 * tar
 * Root or sudo access
 
-## Installation
+## Installation & Updating
+
+To **install** Antigravity IDE or **update** an existing installation to the latest version:
 
 1. Set executable permissions on the script:
 
@@ -17,13 +21,15 @@ Automated installer script for Antigravity IDE on Linux systems.
 chmod +x install_antigravity-ide.sh
 ```
 
-2. Run the installer:
+2. Run the script:
 
 ```bash
 sudo ./install_antigravity-ide.sh
 ```
 
-The installer downloads the archive from the source repository, places the application files in `/opt/antigravity-ide`, configures `chrome-sandbox` permissions, creates a system binary symlink at `/usr/local/bin/antigravity-ide`, and adds a desktop entry at `/usr/share/applications/antigravity-ide.desktop`.
+The script automatically fetches the latest build from the official download page, updates the files in `/opt/antigravity-ide`, configures `chrome-sandbox` permissions, creates a system binary symlink at `/usr/local/bin/antigravity-ide`, and adds a desktop entry at `/usr/share/applications/antigravity-ide.desktop`.
+
+> **Note:** To update Antigravity IDE whenever a new version is released, simply run `sudo ./install_antigravity-ide.sh` again.
 
 ## Running the Application
 
